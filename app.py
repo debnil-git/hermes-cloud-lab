@@ -22,6 +22,20 @@ class HealthHandler(BaseHTTPRequestHandler):
             self.end_headers()
             self.wfile.write(json.dumps(response).encode())
 
+        elif self.path == "/storage":
+            test_file = "/data/hermes-test.txt"
+
+            with open(test_file, "w") as file:
+                file.write("Persistent storage is working!")
+
+            with open(test_file, "r") as file:
+                content = file.read()
+
+            self.send_response(200)
+            self.send_header("Content-Type", "text/plain")
+            self.end_headers()
+            self.wfile.write(content.encode())
+
         else:
             self.send_response(200)
             self.send_header("Content-Type", "text/plain")
