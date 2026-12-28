@@ -12,6 +12,7 @@ class HealthHandler(BaseHTTPRequestHandler):
             response = {
                 "status": "healthy",
                 "application": "Hermes Cloud Lab",
+                "environment": os.environ.get("APP_ENV", "not-set"),
                 "message": "Python application is running!",
                 "timestamp": datetime.now(timezone.utc).isoformat()
             }
